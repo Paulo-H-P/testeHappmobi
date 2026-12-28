@@ -1,0 +1,33 @@
+{  
+  "valido": {
+    "email": "fredysoh@gmail.com",
+    "senha": "Paulo123@"
+
+},
+
+  "email_invalido": {
+  "email": "fredysohgmail.com",
+  "senha": "Paulo123@"
+},
+
+  "senha_invalida": {
+    "email": "fredysoh@gmail.com",
+    "senha": "1234567890"
+},
+
+  "novoUsuario": {
+    
+    "senha": "SenhaTeste123@",
+    "empresa": "Teste QA",
+    "pais": "Brasil",
+    "cidade": "São Paulo",   
+    "matricula": "1234567890",   
+    "estado": "SP",    
+    "matricuaGestor": "1234567890",
+    "cargo": "QA"
+  }
+
+
+
+
+}
