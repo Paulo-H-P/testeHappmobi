@@ -5,7 +5,7 @@ auxilio de IA , criei testes manuais exportados da IDE para o QA AI assistant se
 https://qa-assistant-frontend.onrender.com/login
 
 usuario : happmobi@qa-assistant.local
-senha   : Happ-fvuc-hndx-3xbs
+senha   : (enviada por mensagem aos avaliadores)
 
 Ao logar, espere alguns segundos pois por se tratar de uma hospedagem no momento Free a api e o banco levam alguns segundos para carregar.
 
@@ -13,3 +13,9 @@ Após o carregamento, acessar na aba lateral o campo PROJETOS > MEUS PROJETOS , 
 
 **************************************************
 Base Url salva em cypress.config.js
+
+**************************************************
+Testes automatizados (Cypress):
+1. Coloque o arquivo usuarios.json (enviado por mensagem) na pasta cypress/fixtures/
+2. Rode: npm install
+3. Rode: npm run cy:open , escolha E2E Testing e abra os testes

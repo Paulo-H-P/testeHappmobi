@@ -4,3 +4,5 @@ cypress/screenshots/
 cypress/videos/
 cypress/downloads/
 
+acessos-privados.md
+cypress/fixtures/usuarios.json
