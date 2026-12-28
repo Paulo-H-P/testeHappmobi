@@ -1,0 +1,57 @@
+QA ASSISTANT — KIT DO PROJETO «Login de usuário (exemplo)»
+
+O QUE TEM AQUI (arquivos soltos, sem pastas)
+  qa-assistant.env          configuração: endereço, sua chave e o projeto.
+                             NÃO envie para o Git: tem a sua chave pessoal.
+  qa-assistant-push.mjs     o "carteiro": envia seus casos de teste (.feature) para a aba Teste.
+  qa-assistant-cypress.cjs  roda o Cypress e envia o resultado para a aba Automação (só se você usa Cypress).
+  LEIA-ME.txt                este arquivo.
+
+COMO O PROJETO FICA (tudo na raiz, sem subpastas para os arquivos do kit)
+  raiz do projeto
+  ├── cypress/                  testes AUTOMATIZADOS (Cypress), como já é
+  ├── testes_manuais/            seus casos de teste MANUAIS (.feature)  ← crie esta pasta
+  ├── qa-assistant.env
+  ├── qa-assistant-push.mjs
+  └── qa-assistant-cypress.cjs
+
+INSTALAÇÃO (uma vez só)
+  1. Copie qa-assistant.env, qa-assistant-push.mjs e qa-assistant-cypress.cjs para a RAIZ do seu projeto:
+     a pasta que você abre na IDE (num projeto Cypress, a que tem o package.json e o cypress.config).
+     Dica: no Cursor/VS Code, arraste os arquivos do Explorer do Windows para o painel Explorer da IDE.
+  2. Proteja a chave: abra o .gitignore do projeto, vá para a última linha, aperte Enter e escreva só o nome:  qa-assistant.env
+     (o arquivo continua na raiz; o .gitignore só diz ao Git para não enviá-lo ao GitHub). Salve com Ctrl+S.
+  3. Abra o terminal na raiz do projeto: menu Terminal → New Terminal.
+     Confira o Node.js:  node -v   (precisa ser v18 ou maior; senão instale a versão LTS em https://nodejs.org).
+
+ENVIAR CASOS DE TESTE   (todo comando começa com «node»; sem ele aparece «não é reconhecido como nome de cmdlet»)
+  Antes: crie a pasta testes_manuais na raiz (ao lado do qa-assistant.env) e coloque seus .feature dentro dela.
+  node qa-assistant-push.mjs --check     testa a conexão e mostra o projeto (não envia nada)
+  node qa-assistant-push.mjs             envia todos os .feature da pasta «testes_manuais/»
+  Já tem os casos em outra pasta? Mova a pasta para a raiz com o nome testes_manuais.
+  Depois: QA Assistant → projeto → aba Teste → confira a prévia → Importar.
+  Casos repetidos são ignorados e nenhum teste que já existe é alterado.
+
+ENVIAR RESULTADOS DO CYPRESS
+  node qa-assistant-cypress.cjs                                   no lugar de:  npx cypress run
+  node qa-assistant-cypress.cjs --spec "cypress/e2e/login.cy.js"  aceita as mesmas opções
+  Dica: comece o título de cada it() com o código do caso, ex.: it("CT001 — Login válido"),
+  para ligar o resultado ao caso da aba Teste. Depois: QA Assistant → projeto → aba Automação.
+
+EXEMPLO DE ARQUIVO .feature  (salve em testes_manuais/exemplo.feature)
+
+    Feature: Login
+
+      # Área funcional: Autenticação
+      # CT positivo
+      Cenário: CT001 - Login com credenciais válidas
+        Dado que o usuário está na tela de login
+        Quando informa e-mail e senha válidos
+        Então o sistema exibe o painel inicial
+
+      # Área funcional: Autenticação
+      # CT negativo
+      Cenário: CT002 - Bloquear login com senha incorreta
+        Dado que o usuário está na tela de login
+        Quando informa uma senha incorreta
+        Então o sistema mantém o usuário na tela de login

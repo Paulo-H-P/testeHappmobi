@@ -1,0 +1,5 @@
+qa-assistant.env
+node_modules/
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
