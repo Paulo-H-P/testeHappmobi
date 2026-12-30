@@ -100,7 +100,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Busca por nome
   # CT positivo
   Cenário: CT009 - Buscar pelo nome completo
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" e nome "QA Busca <data-hora>"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" e nome "QA Busca <data-hora>"
     E que o administrador está na listagem de usuários
     Quando ele pesquisa "QA Busca <data-hora>"
     Então a listagem exibe somente a linha desse usuário
@@ -111,7 +111,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Repetitivo
   # CT positivo
   Cenário: CT010 - Buscar por parte do e-mail
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     E que o administrador está na listagem de usuários
     Quando ele pesquisa o trecho do e-mail antes do "@"
     Então a listagem exibe a linha desse usuário
@@ -123,7 +123,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Busca por login
   # CT positivo
   Cenário: CT011 - Buscar pelo login
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     E o login dele foi anotado
     E que o administrador está na listagem de usuários
     Quando ele pesquisa o login anotado
@@ -135,7 +135,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Repetitivo
   # CT positivo
   Cenário: CT012 - Atualizar contadores conforme a busca
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" e Status ligado
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" e Status ligado
     E que o administrador está na listagem de usuários
     Quando ele pesquisa o e-mail completo desse usuário
     Então o contador "Ativos" mostra 1
@@ -148,7 +148,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Sensibilidade a maiúsculas
   # CT positivo
   Cenário: CT013 - Buscar sem diferenciar maiúsculas
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     E que o administrador está na listagem de usuários
     Quando ele pesquisa o e-mail desse usuário em letras maiúsculas
     Então a listagem exibe a linha desse usuário
@@ -171,7 +171,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Busca ignora acentos
   # CT positivo
   Cenário: CT015 - Buscar nome com acento
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" e nome "QA João <data-hora>"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" e nome "QA João <data-hora>"
     E que o administrador está na listagem de usuários
     Quando ele pesquisa "QA Joao <data-hora>"
     Então a listagem exibe a linha desse usuário
@@ -271,7 +271,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # CT positivo
   Cenário: CT024 - Criar usuário com dados válidos
     Dado que o administrador está no formulário de novo usuário
-    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@teste.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
+    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@example.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
     Quando ele clica em "Salvar"
     Então o usuário aparece na busca pelo e-mail informado
     E o nome e o e-mail exibidos são os informados
@@ -295,7 +295,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # CT positivo
   Cenário: CT026 - Cancelar a criação sem gravar
     Dado que o administrador está no formulário de novo usuário
-    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@teste.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
+    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@example.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
     Quando ele clica em "Cancelar"
     Então o usuário não é criado
     E a busca pelo e-mail informado mostra "Nenhum dado encontrado"
@@ -319,7 +319,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # CT positivo
   Cenário: CT028 - Aceitar senha com 8 caracteres
     Dado que o administrador está no formulário de novo usuário
-    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@teste.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
+    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@example.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
     E a senha foi substituída por <senha-8>
     Quando ele clica em "Salvar"
     Então a busca pelo e-mail informado exibe o usuário
@@ -356,7 +356,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   Cenário: CT031 - Sinalizar campos obrigatórios
     Dado que o administrador está no formulário de novo usuário
     Quando ele observa os rótulos dos campos
-    Então os campos "Nome", "E-mail" e senha têm asterisco
+    Então somente o campo de senha tem asterisco
 
   # Área funcional: Criação de usuário
   # Origem: RN15, RN19
@@ -364,7 +364,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Repetitivo
   # CT negativo
   Cenário: CT032 - Impedir salvar sem senha
-    Dado que o formulário está preenchido com e-mail "qa.<data-hora>@teste.com" e senha vazia
+    Dado que o formulário está preenchido com e-mail "qa.<data-hora>@example.com" e senha vazia
     Quando o administrador clica em "Salvar"
     Então o usuário não é criado
     E a busca pelo e-mail informado mostra "Nenhum dado encontrado"
@@ -377,7 +377,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # CT negativo
   Cenário: CT033 - Recusar senha fraca
     Dado que o administrador está no formulário de novo usuário
-    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@teste.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
+    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@example.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
     E a senha foi substituída por <senha-fraca>
     Quando ele clica em "Salvar"
     Então o usuário não é criado
@@ -391,7 +391,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # CT negativo
   Cenário: CT034 - Recusar senha com 7 caracteres
     Dado que o administrador está no formulário de novo usuário
-    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@teste.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
+    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@example.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
     E a senha foi substituída por <senha-7>
     Quando ele clica em "Salvar"
     Então o usuário não é criado
@@ -405,7 +405,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # CT negativo
   Cenário: CT035 - Impedir salvar com nome vazio
     Dado que o administrador está no formulário de novo usuário
-    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@teste.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
+    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@example.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
     E o campo Nome foi apagado
     Quando ele clica em "Salvar"
     Então o usuário não é criado
@@ -429,8 +429,8 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # CT negativo
   Cenário: CT037 - Recusar e-mail sem arroba
     Dado que o administrador está no formulário de novo usuário
-    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@teste.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
-    E o e-mail foi substituído por "qa.<data-hora>.teste.com"
+    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@example.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
+    E o e-mail foi substituído por "qa.<data-hora>.example.com"
     Quando ele clica em "Salvar"
     Então o usuário não é criado
     E a busca pelo e-mail informado mostra "Nenhum dado encontrado"
@@ -442,7 +442,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Unicidade do e-mail
   # CT negativo
   Cenário: CT038 - Recusar e-mail repetido
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     E o formulário de novo usuário está preenchido com esse mesmo e-mail
     Quando o administrador clica em "Salvar"
     Então a busca pelo e-mail continua exibindo somente 1 usuário
@@ -455,7 +455,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # CT negativo
   Cenário: CT039 - Recusar CPF com dígitos repetidos
     Dado que o administrador está no formulário de novo usuário
-    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@teste.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
+    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@example.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
     E o CPF foi substituído por "111.111.111-11"
     Quando ele clica em "Salvar"
     Então o usuário não é criado
@@ -469,7 +469,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # CT negativo
   Cenário: CT040 - Recusar CPF com dígito verificador errado
     Dado que o administrador está no formulário de novo usuário
-    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@teste.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
+    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@example.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
     E o CPF foi substituído por "529.982.247-26"
     Quando ele clica em "Salvar"
     Então o usuário não é criado
@@ -483,7 +483,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # CT negativo
   Cenário: CT041 - Recusar CPF incompleto
     Dado que o administrador está no formulário de novo usuário
-    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@teste.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
+    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@example.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
     E o CPF foi substituído por "123.456"
     Quando ele clica em "Salvar"
     Então o usuário não é criado
@@ -509,8 +509,8 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # CT negativo
   Cenário: CT043 - Recusar data de nascimento futura
     Dado que o administrador está no formulário de novo usuário
-    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@teste.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
-    E a data de nascimento é "01/01/2099"
+    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@example.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
+    E a data de nascimento escolhida no calendário é "01/01/2099"
     Quando ele clica em "Salvar"
     Então o usuário não é criado
     E a busca pelo e-mail informado mostra "Nenhum dado encontrado"
@@ -521,13 +521,13 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Repetitivo
   # A confirmar: Regra de datas
   # CT negativo
-  Cenário: CT044 - Recusar data inexistente
+  Cenário: CT044 - Impedir digitação no campo de data
     Dado que o administrador está no formulário de novo usuário
-    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@teste.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
-    E a data de nascimento é "31/02/1990"
-    Quando ele clica em "Salvar"
-    Então o usuário não é criado
-    E a busca pelo e-mail informado mostra "Nenhum dado encontrado"
+    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@example.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
+    E o campo "Data de nascimento" está vazio
+    Quando ele tenta digitar "31/02/1990" no campo "Data de nascimento"
+    Então o campo "Data de nascimento" continua vazio
+    E a data só pode ser escolhida pelo calendário
 
   # Área funcional: Criação de usuário
   # Origem: RN18
@@ -537,8 +537,8 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # CT negativo
   Cenário: CT045 - Recusar admissão antes do nascimento
     Dado que o administrador está no formulário de novo usuário
-    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@teste.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
-    E nascimento "10/05/1990" e admissão "10/05/1980"
+    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@example.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
+    E no calendário foram escolhidos nascimento "10/05/1990" e admissão "10/05/1980"
     Quando ele clica em "Salvar"
     Então o usuário não é criado
     E a busca pelo e-mail informado mostra "Nenhum dado encontrado"
@@ -551,7 +551,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # CT negativo
   Cenário: CT046 - Recusar nome com 300 caracteres
     Dado que o administrador está no formulário de novo usuário
-    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@teste.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
+    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@example.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
     E o nome tem 300 letras "A"
     Quando ele clica em "Salvar"
     Então o usuário não é criado
@@ -565,7 +565,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # CT negativo
   Cenário: CT047 - Recusar nome só com espaços
     Dado que o administrador está no formulário de novo usuário
-    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@teste.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
+    E os demais campos estão preenchidos com nome "QA Teste <data-hora>", e-mail "qa.<data-hora>@example.com", CPF válido ainda não cadastrado e senha <senha-teste-A>
     E o nome tem somente 5 espaços
     Quando ele clica em "Salvar"
     Então o usuário não é criado
@@ -577,7 +577,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Repetitivo
   # CT positivo
   Cenário: CT048 - Visualizar sem permitir edição
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     E que o administrador está na listagem de usuários
     Quando ele abre "Visualizar" desse usuário
     Então todos os campos da aba "Usuário" estão desabilitados
@@ -589,7 +589,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Não
   # CT positivo
   Cenário: CT049 - Exibir as cinco abas do cadastro
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     Quando o administrador abre "Visualizar"
     Então são exibidas as abas "Usuário", "Permissão", "Turmas", "Elegibilidade" e "Histórico de cursos"
 
@@ -599,7 +599,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Repetitivo
   # CT positivo
   Cenário: CT050 - Voltar da visualização para a listagem
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     E o administrador está em "Visualizar" desse usuário
     Quando ele clica em "Voltar"
     Então a listagem de usuários é exibida
@@ -621,7 +621,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: E2E
   # CT positivo
   Cenário: CT052 - Editar o nome e persistir
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     E o administrador está em "Editar" com o nome alterado para "QA Editado <data-hora>"
     Quando ele clica em "Salvar"
     Então após recarregar, a busca pelo e-mail mostra o nome "QA Editado <data-hora>"
@@ -632,7 +632,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Repetitivo
   # CT positivo
   Cenário: CT053 - Manter o Login bloqueado
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     Quando o administrador abre "Editar"
     Então o campo Login está desabilitado
 
@@ -643,7 +643,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Efeito do botão Cancelar
   # CT positivo
   Cenário: CT054 - Cancelar a edição sem gravar
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" e nome "QA Original <data-hora>"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" e nome "QA Original <data-hora>"
     E o nome foi alterado em "Editar" sem salvar
     Quando o administrador clica em "Cancelar"
     Então a listagem mostra "QA Original <data-hora>" para esse e-mail
@@ -667,7 +667,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Nome é obrigatório
   # CT negativo
   Cenário: CT056 - Impedir salvar edição com nome vazio
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" e nome "QA Original <data-hora>"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" e nome "QA Original <data-hora>"
     E o nome foi apagado em "Editar"
     Quando o administrador clica em "Salvar"
     Então a listagem continua mostrando "QA Original <data-hora>"
@@ -679,7 +679,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Validação de CPF
   # CT negativo
   Cenário: CT057 - Recusar CPF inválido na edição
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     E em "Editar" o CPF é "111.111.111-11"
     Quando o administrador clica em "Salvar"
     Então após recarregar, o CPF salvo não é "111.111.111-11"
@@ -691,7 +691,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Existe confirmação
   # CT positivo
   Cenário: CT058 - Inativar um usuário
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" e Status ligado
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" e Status ligado
     E a listagem mostra somente esse usuário
     Quando o administrador desliga o Status
     Então após recarregar e buscar o e-mail, o Status está desligado
@@ -703,7 +703,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Existe confirmação
   # CT positivo
   Cenário: CT059 - Reativar um usuário
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" e Status desligado
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" e Status desligado
     E a listagem mostra somente esse usuário
     Quando o administrador liga o Status
     Então após recarregar e buscar o e-mail, o Status está ligado
@@ -728,7 +728,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Regra para usuário inativo
   # CT negativo
   Cenário: CT061 - Impedir acesso de usuário inativo
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" e senha <senha-teste-A> e Status desligado
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" e senha <senha-teste-A> e Status desligado
     E a tela de login está preenchida com o login dele e <senha-teste-A>
     Quando o usuário clica em "Entrar"
     Então a plataforma não é aberta
@@ -739,7 +739,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Repetitivo
   # CT positivo
   Cenário: CT062 - Exibir as ações do usuário
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     E que o administrador está na listagem de usuários
     Quando ele clica nos três pontos da linha desse usuário
     Então são exibidas "Alterar senha", "Visualizar", "Editar" e "Emular usuário"
@@ -763,7 +763,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Formato da senha gerada
   # CT positivo
   Cenário: CT064 - Gerar senha aleatória
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     E a janela "Alterar senha" está aberta
     Quando o administrador clica no botão de gerar senha aleatória
     Então o campo é preenchido com uma senha de pelo menos 8 caracteres
@@ -775,7 +775,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: A janela não tem botão Cancelar
   # CT positivo
   Cenário: CT065 - Fechar a janela sem alterar a senha
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" e senha <senha-teste-A>
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" e senha <senha-teste-A>
     E a janela "Alterar senha" dele contém <senha-teste-B>
     Quando o administrador pressiona a tecla Esc
     Então a janela é fechada
@@ -788,7 +788,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Achado: Botão exibe "Gerar aletória"
   # CT positivo
   Cenário: CT066 - Escrever corretamente o botão de senha aleatória
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     Quando o administrador abre "Alterar senha"
     Então o botão é exibido com a palavra "aleatória"
 
@@ -809,7 +809,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Repetitivo
   # CT negativo
   Cenário: CT068 - Bloquear troca com senha vazia
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" e senha <senha-teste-A>
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" e senha <senha-teste-A>
     E a janela "Alterar senha" dele está aberta com o campo vazio
     Quando o administrador clica em "Alterar"
     Então a janela continua aberta
@@ -822,7 +822,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Política de senha na troca
   # CT negativo
   Cenário: CT069 - Recusar senha fraca na troca
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" e senha <senha-teste-A>
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" e senha <senha-teste-A>
     E a janela "Alterar senha" dele contém <senha-fraca>
     Quando o administrador clica em "Alterar"
     Então o login com <senha-teste-A> continua funcionando
@@ -833,7 +833,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Não
   # CT positivo
   Cenário: CT070 - Emular um usuário de teste
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" ativo
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" ativo
     Quando o administrador clica em "Emular usuário" na linha dele
     Então o perfil exibido na plataforma é o do usuário emulado
 
@@ -844,7 +844,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Como sair da emulação
   # CT positivo
   Cenário: CT071 - Retornar da emulação
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     E o administrador está emulando esse usuário
     Quando ele executa a opção de sair da emulação
     Então a plataforma volta a exibir o perfil do administrador
@@ -856,7 +856,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Permissões durante a emulação
   # CT negativo
   Cenário: CT072 - Restringir o menu ao perfil emulado
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" sem perfis
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" sem perfis
     E o administrador está emulando esse usuário
     Quando ele abre o menu principal
     Então a opção "Usuários" não é exibida
@@ -868,7 +868,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Regra para usuário inativo
   # CT negativo
   Cenário: CT073 - Bloquear emulação de usuário inativo
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" e Status desligado
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" e Status desligado
     Quando o administrador clica em "Emular usuário"
     Então a plataforma continua no perfil do administrador
 
@@ -878,7 +878,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Não
   # CT positivo
   Cenário: CT074 - Listar os perfis disponíveis
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     Quando o administrador abre a aba "Permissão" em "Editar"
     Então são exibidos os nove perfis da regra RN32, cada um com um botão de ligar
 
@@ -889,7 +889,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Se o salvamento é imediato
   # CT positivo
   Cenário: CT075 - Conceder perfil e persistir
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" sem perfis
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" sem perfis
     Quando o administrador liga o perfil "Instrutor"
     Então após recarregar, "Instrutor" continua ligado
 
@@ -923,7 +923,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Não
   # CT positivo
   Cenário: CT078 - Exibir Turmas vazia
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com" sem turmas
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com" sem turmas
     Quando o administrador abre a aba "Turmas"
     Então é exibido "Nenhum dado encontrado"
 
@@ -933,7 +933,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Não
   # CT positivo
   Cenário: CT079 - Adicionar turma com datas
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     E existe uma turma de teste disponível
     E a janela "Adicionar Turma" tem início "01/03/2027" e limite "31/03/2027"
     Quando o administrador confirma a inclusão
@@ -945,7 +945,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Não
   # CT positivo
   Cenário: CT080 - Exibir a lista de elegibilidade
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     Quando o administrador abre a aba "Elegibilidade"
     Então é exibida a lista com a coluna "Título"
 
@@ -955,7 +955,7 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # Automação: Não
   # CT positivo
   Cenário: CT081 - Exibir o histórico de cursos
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     Quando o administrador abre a aba "Histórico de cursos"
     Então são exibidas as abas "Trilhas" e "Cursos Presenciais"
     E a opção "Mostrar apenas trilhas elegíveis" está disponível
@@ -967,7 +967,45 @@ Feature: Gestão de Usuários (Admin) - HappLearning
   # A confirmar: Regra de datas da turma
   # CT negativo
   Cenário: CT082 - Recusar data limite antes do início
-    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@teste.com"
+    Dado que existe um usuário criado para este CT com e-mail "qa.<data-hora>@example.com"
     E a janela "Adicionar Turma" dele tem início "31/03/2027" e limite "01/03/2027"
     Quando o administrador confirma a inclusão
     Então a turma não aparece na lista do usuário
+
+  # Área funcional: Criação de usuário
+  # Origem: Sem regra documentada
+  # Prioridade: Alta
+  # Automação: Não
+  # A confirmar: O documento não define se o usuário é criado ativo ou inativo
+  # CT positivo
+  Cenário: CT083 - Exibir o Status inicial do novo usuário
+    Dado que o administrador criou um usuário neste CT com e-mail "qa.<data-hora>@example.com"
+    E o administrador está na listagem de usuários
+    Quando ele pesquisa o e-mail desse usuário
+    Então o Status desse usuário está ligado
+
+  # Área funcional: Criação de usuário
+  # Origem: Sem regra documentada
+  # Prioridade: Média
+  # Automação: Não
+  # A confirmar: O documento não define se a matrícula é única por usuário
+  # CT negativo
+  Cenário: CT084 - Recusar matrícula repetida
+    Dado que existe um usuário criado neste CT com a matrícula "<data-hora>"
+    E o formulário de novo usuário usa essa matrícula e outro e-mail, com senha <senha-teste-A>
+    Quando o administrador clica em "Salvar"
+    Então o segundo usuário não aparece na busca pelo e-mail dele
+
+  # Área funcional: Criação de usuário
+  # Origem: Sem regra documentada
+  # Prioridade: Média
+  # Automação: Não
+  # A confirmar: O documento não define se a matrícula do gestor precisa existir no sistema
+  # CT negativo
+  Cenário: CT085 - Recusar matrícula de gestor inexistente
+    Dado que o administrador está no formulário de novo usuário com nome, e-mail "qa.<data-hora>@example.com" e senha <senha-teste-A>
+    E o campo "É gestor?" está como "NAO"
+    E a matrícula do gestor é "9999999999", que não pertence a nenhum usuário
+    Quando o administrador clica em "Salvar"
+    Então o usuário não é criado
+    E a busca pelo e-mail informado mostra "Nenhum dado encontrado"
