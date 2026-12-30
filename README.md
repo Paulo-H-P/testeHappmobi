@@ -50,27 +50,3 @@ Nome, e-mail e CPF são gerados a cada execução, porque o ambiente é comparti
 ## Autor
 
 Paulo Pinheiro
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
